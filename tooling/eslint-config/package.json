@@ -1,0 +1,25 @@
+{
+  "name": "@cloudpilot/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./base": "./base.js",
+    "./library": "./library.js",
+    "./plugin": "./plugin.js",
+    "./app": "./app.js",
+    "./ui": "./ui.js",
+    "./web": "./web.js"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "typescript-eslint": "^8.20.0"
+  },
+  "peerDependencies": {
+    "eslint": "^9.18.0",
+    "typescript": "^5.7.0"
+  }
+}

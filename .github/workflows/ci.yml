@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Pinned to the AgentCore Runtime target (NODE_22), not the newest available.
+  # Building against a newer Node than we deploy on is how runtime-only
+  # incompatibilities reach production.
+  NODE_VERSION: "22"
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        # --frozen-lockfile fails if the lockfile is out of date, so a
+        # dependency can never be added implicitly by CI.
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Verify architectural boundaries
+        # Fails the build on any violation of docs/architecture. This step is
+        # what keeps the architecture from decaying into documentation.
+        run: pnpm boundaries
+
+      - name: Test with coverage
+        run: pnpm test:coverage
+
+      - name: Build
+        run: pnpm build
+
+  visual:
+    name: Visual regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # Pinned to the exact Playwright release in packages/ui/package.json, which
+    # fixes the browser build, the system libraries and — critically — the fonts.
+    # `ubuntu-latest` alone is a moving target: GitHub refreshes the image
+    # monthly, and a font package bump would rebase every baseline overnight and
+    # present it as a design regression. The same image is what
+    # `pnpm test:visual:linux` runs locally, so a baseline is generated and
+    # verified by identical software.
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      # Chromium's default /dev/shm is too small in a container and it crashes
+      # mid-render, which looks exactly like a flaky visual test.
+      options: --ipc=host
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Assert the image matches the pinned Playwright version
+        # A drift here would compare baselines rendered by one Chromium against
+        # screenshots taken by another, and the failure would look like a design
+        # change rather than a configuration mistake.
+        run: |
+          pinned="$(node -p "require('./packages/ui/package.json').devDependencies['@playwright/test']")"
+          actual="$(pnpm --filter @cloudpilot/ui exec playwright --version | awk '{print $2}')"
+          echo "pinned=${pinned} image=${actual}"
+          test "${pinned}" = "${actual}"
+
+      - name: Assert Linux baselines are committed
+        # Playwright refuses to write a missing snapshot under CI, so this would
+        # fail anyway — but as a screenful of identical errors that bury the
+        # cause. One message naming the command is worth the extra step.
+        run: |
+          for dir in packages/ui apps/web; do
+            count="$(find "${dir}/visual/__screenshots__" -name '*-linux.png' 2>/dev/null | wc -l)"
+            echo "${dir} linux baselines: ${count}"
+            if [ "${count}" -eq 0 ]; then
+              echo "::error::No Linux baselines for ${dir}. Generate them with 'pnpm test:visual:linux:update' and commit ${dir}/visual/__screenshots__."
+              exit 1
+            fi
+          done
+
+      - name: Build the workspace
+        # The widget catalogue's story host imports source directly and needs
+        # none of this. The web application imports built packages, and its own
+        # `test:visual` runs `vite build` first — so its dependencies must exist.
+        run: pnpm --filter @cloudpilot/web^... build
+
+      - name: Run widget visual regression
+        run: pnpm --filter @cloudpilot/ui test:visual
+
+      - name: Run dashboard visual regression
+        # The whole page, through the production BFF, in the three states it must
+        # handle — against the **built** application served by `serve.mjs`, not
+        # the dev server. `test:visual` runs `vite build` first.
+        run: pnpm --filter @cloudpilot/web test:visual
+
+      - name: Run browser end-to-end suite
+        # Entirely offline: no AWS credentials, no network, no Bedrock, no auth
+        # vendor. If that ever stops being true, this job is where it shows.
+        run: pnpm --filter @cloudpilot/web test:e2e
+
+      - name: Upload diff report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: |
+            packages/ui/playwright-report
+            packages/ui/test-results
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7

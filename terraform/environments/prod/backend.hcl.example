@@ -1,0 +1,6 @@
+# Copy to backend.hcl and fill from the bootstrap outputs, then:
+#   terraform init -backend-config=backend.hcl
+#
+# Not committed with real values: the bucket name carries the account id.
+bucket = "cloudpilot-prod-tfstate-<ACCOUNT_ID>"
+region = "us-east-1"

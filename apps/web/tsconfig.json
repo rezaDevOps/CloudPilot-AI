@@ -1,0 +1,10 @@
+{
+  "extends": "@cloudpilot/typescript-config/react-library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "jsx": "react-jsx"
+  },
+  "include": ["src/**/*", "tests/**/*", "*.config.ts"],
+  "exclude": ["node_modules", ".output", ".tanstack"]
+}

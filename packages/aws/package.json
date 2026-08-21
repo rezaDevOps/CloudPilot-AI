@@ -1,0 +1,48 @@
+{
+  "name": "@cloudpilot/aws",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --build tsconfig.build.json",
+    "clean": "rm -rf dist .turbo coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1103.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.1111.0",
+    "@aws-sdk/client-cost-explorer": "^3.1103.0",
+    "@aws-sdk/client-dynamodb": "^3.1111.0",
+    "@aws-sdk/client-s3": "^3.1111.0",
+    "@aws-sdk/client-ssm": "^3.1111.0",
+    "@aws-sdk/lib-dynamodb": "^3.1111.0",
+    "@cloudpilot/cloud": "workspace:*",
+    "@cloudpilot/kernel": "workspace:*",
+    "@cloudpilot/shared": "workspace:*",
+    "@cloudpilot/types": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cloudpilot/eslint-config": "workspace:*",
+    "@cloudpilot/typescript-config": "workspace:*",
+    "@cloudpilot/vitest-config": "workspace:*",
+    "@vitest/coverage-v8": "^3.0.2",
+    "aws-sdk-client-mock": "^4.1.0",
+    "eslint": "^9.18.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.2"
+  }
+}

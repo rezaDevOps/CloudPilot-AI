@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "CloudPilot React Library",
+  "extends": "./base.json",
+  "compilerOptions": {
+    // Browser lib, and deliberately *not* `types: ["node"]`. A design system that
+    // can see Node's globals is a design system where someone will eventually
+    // read `process.env`. Removing the types is what makes that a compile error
+    // rather than a code-review question.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+
+    // The automatic runtime: no `import React` ceremony in every file, and the
+    // JSX factory is resolved from `react/jsx-runtime` rather than a global.
+    "jsx": "react-jsx",
+
+    // Bundler resolution rather than NodeNext: this code is consumed by Vite and
+    // Next.js, both of which resolve `.css` imports and extensionless specifiers
+    // that Node's ESM resolver rejects.
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": false
+  }
+  // `rootDir` and `outDir` are deliberately omitted — see library.json.
+}

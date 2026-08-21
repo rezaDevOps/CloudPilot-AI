@@ -1,0 +1,50 @@
+{
+  "name": "cloudpilot-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CloudPilot AI \u2014 AI-powered AWS Operations Copilot",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch",
+    "test:coverage": "turbo run test:coverage",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint -- --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,yaml,yml}\"",
+    "boundaries": "depcruise --config .dependency-cruiser.cjs packages/*/src plugins/*/src apps/*/src tooling",
+    "boundaries:graph": "depcruise --config .dependency-cruiser.cjs --output-type dot packages/*/src plugins/*/src apps/*/src | dot -T svg > docs/architecture/dependency-graph.svg",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm boundaries && pnpm infra:verify && pnpm test",
+    "report:weekly": "pnpm --filter @cloudpilot/cli build && node apps/cli/dist/main.js report:weekly --offline",
+    "test:visual": "turbo run test:visual",
+    "test:visual:update": "pnpm --filter @cloudpilot/ui test:visual:update",
+    "storybook": "pnpm --filter @cloudpilot/ui storybook",
+    "test:visual:linux": "bash scripts/linux-visual.sh @cloudpilot/ui && bash scripts/linux-visual.sh @cloudpilot/web",
+    "test:visual:linux:update": "bash scripts/linux-visual.sh @cloudpilot/ui --update && bash scripts/linux-visual.sh @cloudpilot/web --update",
+    "dev:web": "pnpm --filter @cloudpilot/web dev",
+    "infra:verify": "node scripts/verify-infrastructure.mjs",
+    "infra:fmt": "terraform fmt -check -recursive terraform",
+    "verify:artifacts": "node scripts/verify-artifacts.mjs",
+    "verify:invoke": "node scripts/invoke-artifacts.mjs"
+  },
+  "devDependencies": {
+    "@cloudpilot/eslint-config": "workspace:*",
+    "@cloudpilot/prettier-config": "workspace:*",
+    "@cloudpilot/typescript-config": "workspace:*",
+    "@types/node": "^22.10.5",
+    "dependency-cruiser": "^16.9.0",
+    "prettier": "^3.4.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  },
+  "prettier": "@cloudpilot/prettier-config"
+}

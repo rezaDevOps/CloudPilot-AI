@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Generated sources — never commit; produced by `turbo run codegen`
+**/src/generated/
+**/*.generated.ts
+
+# Test output
+coverage/
+.vitest/
+
+# Turborepo
+.turbo/
+
+# Environment & secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Playwright's own output. Baselines under visual/__screenshots__ ARE committed —
+# they are the assertion; these are the artefacts of a failing run.
+test-results/
+playwright-report/
+packages/ui/dist/storybook/
+packages/ui/visual/host/dist/

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "CloudPilot Base",
+  "compilerOptions": {
+    // ── Target ────────────────────────────────────────────────────────────────
+    // ES2023 is fully supported by Node 22 (the AgentCore NODE_22 runtime).
+    // `nodenext` emits standards-correct ESM that Node runs without a bundler.
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // ── Strictness ────────────────────────────────────────────────────────────
+    // Every strictness flag TypeScript offers. `no any` is a project rule; these
+    // are what make it enforceable rather than aspirational.
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "strictBuiltinIteratorReturn": true,
+    "noImplicitThis": true,
+    "useUnknownInCatchVariables": true,
+    "alwaysStrict": true,
+
+    // Beyond `strict` — these catch the bugs `strict` alone does not.
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "allowUnusedLabels": false,
+    "allowUnreachableCode": false,
+
+    // Unused-code detection is delegated to ESLint, which understands
+    // intentional `_`-prefixed parameters. Enabling both duplicates diagnostics.
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+
+    // ── Emit ──────────────────────────────────────────────────────────────────
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "removeComments": false,
+    "importHelpers": false,
+    "newLine": "lf",
+
+    // Erases type-only imports predictably. Required for correct ESM emit and
+    // it makes `import type` vs `import` a meaningful, enforced distinction.
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+
+    // ── Interop ───────────────────────────────────────────────────────────────
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+
+    // ── Diagnostics ───────────────────────────────────────────────────────────
+    "skipLibCheck": true,
+    "pretty": true
+  }
+}

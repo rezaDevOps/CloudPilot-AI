@@ -1,0 +1,13 @@
+{
+  "name": "@cloudpilot/vitest-config",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./library": "./library.ts"
+  },
+  "peerDependencies": {
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@source "./**/*.{ts,tsx}";
+@source "../visual/**/*.{ts,tsx,html}";
+
+/*
+ * The CloudPilot design system.
+ *
+ * Every colour a widget can use is a *role* — surface, muted, positive — never a
+ * literal. A plugin names a tone (`'warning'`), the design system decides what a
+ * warning looks like, and a rebrand touches this file and nothing else.
+ *
+ * Theming is attribute-driven rather than media-query-driven. The host sets
+ * `data-theme` on the root, because the theme is a resolved preference (stored
+ * per user, sent by the server) rather than something the browser works out.
+ * `prefers-color-scheme` is honoured only as the initial default, applied by the
+ * host — not by a component.
+ */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-surface: var(--cp-surface);
+  --color-surface-raised: var(--cp-surface-raised);
+  --color-surface-sunken: var(--cp-surface-sunken);
+  --color-border: var(--cp-border);
+  --color-border-strong: var(--cp-border-strong);
+
+  --color-text: var(--cp-text);
+  --color-text-muted: var(--cp-text-muted);
+  --color-text-subtle: var(--cp-text-subtle);
+
+  --color-primary: var(--cp-primary);
+  --color-accent: var(--cp-accent);
+  --color-neutral: var(--cp-neutral);
+  --color-positive: var(--cp-positive);
+  --color-negative: var(--cp-negative);
+  --color-warning: var(--cp-warning);
+
+  --color-positive-soft: var(--cp-positive-soft);
+  --color-negative-soft: var(--cp-negative-soft);
+  --color-warning-soft: var(--cp-warning-soft);
+  --color-neutral-soft: var(--cp-neutral-soft);
+
+  --radius-card: 0.75rem;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+}
+
+:root {
+  --cp-surface: #ffffff;
+  --cp-surface-raised: #ffffff;
+  --cp-surface-sunken: #f6f7f9;
+  --cp-border: #e4e7ec;
+  --cp-border-strong: #cdd2da;
+
+  --cp-text: #10131a;
+  --cp-text-muted: #4a5261;
+  --cp-text-subtle: #737d8c;
+
+  --cp-primary: #5b46e5;
+  --cp-accent: #0e8f96;
+  --cp-neutral: #737d8c;
+  --cp-positive: #16794a;
+  --cp-negative: #b3261e;
+  --cp-warning: #94620a;
+
+  --cp-positive-soft: #e6f4ec;
+  --cp-negative-soft: #fceceb;
+  --cp-warning-soft: #fdf3e0;
+  --cp-neutral-soft: #f1f3f6;
+}
+
+[data-theme='dark'] {
+  --cp-surface: #0d1017;
+  --cp-surface-raised: #151a23;
+  --cp-surface-sunken: #0a0d13;
+  --cp-border: #242c39;
+  --cp-border-strong: #38424f;
+
+  --cp-text: #e9edf5;
+  --cp-text-muted: #a3adbd;
+  --cp-text-subtle: #7b8697;
+
+  --cp-primary: #9d8dff;
+  --cp-accent: #4fd1c5;
+  --cp-neutral: #7b8697;
+  --cp-positive: #5ed39b;
+  --cp-negative: #ff8a80;
+  --cp-warning: #f0c05a;
+
+  --cp-positive-soft: #10291f;
+  --cp-negative-soft: #2b1615;
+  --cp-warning-soft: #2a2110;
+  --cp-neutral-soft: #1a212b;
+}
+
+/*
+ * Deterministic rendering for screenshot tests.
+ *
+ * Animation makes a pixel comparison a coin toss. The visual host sets
+ * `data-motion="off"` rather than the components opting out individually, so a
+ * component author cannot forget.
+ */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "CloudPilot Library",
+  "extends": "./base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  }
+  // `rootDir` and `outDir` are deliberately omitted: relative paths in an
+  // extended config resolve against THIS file's directory, not the extending
+  // package's. Each package declares them itself.
+}
